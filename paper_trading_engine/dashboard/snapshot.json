@@ -1,0 +1,914 @@
+{
+  "active_trades": [],
+  "recently_closed_trades": [
+    {
+      "trade_id": "019de84e-d28e-41f9-a07d-546101633f48",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-02 15:50:00+00:00",
+      "entry_time": "2024-01-02 15:55:00+00:00",
+      "entry_price": 1.0989905948291248,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-02 16:20:00+00:00",
+      "exit_price": 1.0989359714659268,
+      "direction": "SELL",
+      "outcome": "WIN",
+      "confidence": 100.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed below signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 30.0,
+          "reason": "MACD histogram expanding",
+          "triggered": true
+        },
+        {
+          "name": "trend_alignment",
+          "points": 30.0,
+          "reason": "Price below trend EMA",
+          "triggered": true
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001042, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:30.574813+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": -0.00022395302348732216,
+        "macd_signal": -0.00020162675066403278,
+        "macd_histogram": -2.232627282328938e-05,
+        "ema_50": 1.0999811981692207
+      },
+      "market_session": "LONDON",
+      "weekday": 1,
+      "hour": 15,
+      "market_state": "TRENDING",
+      "volatility": 0.0010416970723611575,
+      "trend_strength": 26.83809905062116,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "263a3c8d-f1ef-43e8-913b-1b811194ac55",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-02 16:30:00+00:00",
+      "entry_time": "2024-01-02 16:35:00+00:00",
+      "entry_price": 1.0996158245351326,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-02 17:00:00+00:00",
+      "exit_price": 1.0993938271197028,
+      "direction": "BUY",
+      "outcome": "LOSS",
+      "confidence": 73.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed above signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 30.0,
+          "reason": "MACD histogram expanding",
+          "triggered": true
+        },
+        {
+          "name": "trend_alignment",
+          "points": 0.0,
+          "reason": "Price above trend EMA",
+          "triggered": false
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001071, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:30.737065+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": -0.00018466226723123924,
+        "macd_signal": -0.00021699390522285933,
+        "macd_histogram": 3.233163799162009e-05,
+        "ema_50": 1.0997838909356772
+      },
+      "market_session": "NEW_YORK",
+      "weekday": 1,
+      "hour": 16,
+      "market_state": "TRENDING",
+      "volatility": 0.0010709258451206043,
+      "trend_strength": 26.408655232462678,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "710edd02-18fb-4d44-98b3-e33ad23f955c",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-02 18:15:00+00:00",
+      "entry_time": "2024-01-02 18:20:00+00:00",
+      "entry_price": 1.0989112843419928,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-02 18:45:00+00:00",
+      "exit_price": 1.0994135632989188,
+      "direction": "SELL",
+      "outcome": "LOSS",
+      "confidence": 100.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed below signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 30.0,
+          "reason": "MACD histogram expanding",
+          "triggered": true
+        },
+        {
+          "name": "trend_alignment",
+          "points": 30.0,
+          "reason": "Price below trend EMA",
+          "triggered": true
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001079, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:31.131097+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": -8.81943092401194e-06,
+        "macd_signal": 2.7996235224603597e-05,
+        "macd_histogram": -3.6815666148615536e-05,
+        "ema_50": 1.0996708113498004
+      },
+      "market_session": "NEW_YORK",
+      "weekday": 1,
+      "hour": 18,
+      "market_state": "RANGING",
+      "volatility": 0.001079047120894971,
+      "trend_strength": 20.251628154131296,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "b5e7e1ba-4cd8-4a68-8de5-c5ada0f64ac7",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-02 18:55:00+00:00",
+      "entry_time": "2024-01-02 19:00:00+00:00",
+      "entry_price": 1.09961086510002,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-02 19:25:00+00:00",
+      "exit_price": 1.1005975227946494,
+      "direction": "BUY",
+      "outcome": "WIN",
+      "confidence": 100.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed above signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 30.0,
+          "reason": "MACD histogram expanding",
+          "triggered": true
+        },
+        {
+          "name": "trend_alignment",
+          "points": 30.0,
+          "reason": "Price above trend EMA",
+          "triggered": true
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.000983, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:31.284347+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": -4.38142353040849e-05,
+        "macd_signal": -5.716802149539015e-05,
+        "macd_histogram": 1.3353786191305246e-05,
+        "ema_50": 1.0995699551386204
+      },
+      "market_session": "NEW_YORK",
+      "weekday": 1,
+      "hour": 19,
+      "market_state": "RANGING",
+      "volatility": 0.0009831362075553639,
+      "trend_strength": 16.47699889714008,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "4ba9c1e8-f339-49c1-8ab4-958cefd5553c",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-02 19:55:00+00:00",
+      "entry_time": "2024-01-02 20:00:00+00:00",
+      "entry_price": 1.0995282660339263,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-02 20:25:00+00:00",
+      "exit_price": 1.1013257960536773,
+      "direction": "SELL",
+      "outcome": "LOSS",
+      "confidence": 73.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed below signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 0.0,
+          "reason": "MACD histogram expanding",
+          "triggered": false
+        },
+        {
+          "name": "trend_alignment",
+          "points": 30.0,
+          "reason": "Price below trend EMA",
+          "triggered": true
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001066, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:31.510111+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": 0.00013493277821674532,
+        "macd_signal": 0.00013899358060886357,
+        "macd_histogram": -4.0608023921182555e-06,
+        "ema_50": 1.0997370472229264
+      },
+      "market_session": "NEW_YORK",
+      "weekday": 1,
+      "hour": 20,
+      "market_state": "RANGING",
+      "volatility": 0.0010664135392588932,
+      "trend_strength": 17.75790297903876,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "e621d916-9ac5-4753-9564-f6e765edfa93",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-02 20:55:00+00:00",
+      "entry_time": "2024-01-02 21:00:00+00:00",
+      "entry_price": 1.1001178999783638,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-02 21:25:00+00:00",
+      "exit_price": 1.0998741960156264,
+      "direction": "SELL",
+      "outcome": "WIN",
+      "confidence": 43.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed below signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 0.0,
+          "reason": "MACD histogram expanding",
+          "triggered": false
+        },
+        {
+          "name": "trend_alignment",
+          "points": 0.0,
+          "reason": "Price below trend EMA",
+          "triggered": false
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001144, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:31.740857+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": 0.00024613914091453637,
+        "macd_signal": 0.00027007423993963855,
+        "macd_histogram": -2.3935099025102185e-05,
+        "ema_50": 1.1000552975851607
+      },
+      "market_session": "SYDNEY",
+      "weekday": 1,
+      "hour": 21,
+      "market_state": "RANGING",
+      "volatility": 0.00114423790141818,
+      "trend_strength": 20.762974686672784,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "7147af89-1ce1-4aae-92e5-aa2c02ed8d13",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "TREND_FOLLOW",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-02 22:55:00+00:00",
+      "entry_time": "2024-01-02 23:00:00+00:00",
+      "entry_price": 1.0977941037475556,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-02 23:25:00+00:00",
+      "exit_price": 1.09607053655534,
+      "direction": "SELL",
+      "outcome": "WIN",
+      "confidence": 100.0,
+      "confidence_breakdown": [
+        {
+          "name": "supertrend_confirm",
+          "points": 35.0,
+          "reason": "SuperTrend flipped bearish within last 3 bars",
+          "triggered": true
+        },
+        {
+          "name": "adx_confirm",
+          "points": 30.0,
+          "reason": "ADX confirms trend strength (24.2)",
+          "triggered": true
+        },
+        {
+          "name": "momentum_confirm",
+          "points": 35.0,
+          "reason": "Momentum negative (-0.00096)",
+          "triggered": true
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.000995, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:32.189849+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "supertrend": 1.1009151794984275,
+        "supertrend_direction": -1.0,
+        "adx_14": 24.2026387695213,
+        "plus_di_14": 5.848799531780773,
+        "minus_di_14": 14.842039665733177,
+        "momentum_10": -0.0009564540925222076
+      },
+      "market_session": "SYDNEY",
+      "weekday": 1,
+      "hour": 23,
+      "market_state": "RANGING",
+      "volatility": 0.0009952607806097702,
+      "trend_strength": 24.2026387695213,
+      "params": {
+        "supertrend_atr_period": 10,
+        "supertrend_multiplier": 3,
+        "adx_period": 14,
+        "adx_threshold": 20,
+        "momentum_period": 10,
+        "flip_lookback": 3,
+        "confidence_weights": {
+          "supertrend_confirm": 35,
+          "adx_confirm": 30,
+          "momentum_confirm": 35
+        }
+      }
+    },
+    {
+      "trade_id": "1727d9ea-9ec6-4ec4-a10f-bbc526202e15",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-03 00:00:00+00:00",
+      "entry_time": "2024-01-03 00:05:00+00:00",
+      "entry_price": 1.096642411980808,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-03 00:30:00+00:00",
+      "exit_price": 1.097099824868589,
+      "direction": "BUY",
+      "outcome": "WIN",
+      "confidence": 73.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed above signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 30.0,
+          "reason": "MACD histogram expanding",
+          "triggered": true
+        },
+        {
+          "name": "trend_alignment",
+          "points": 0.0,
+          "reason": "Price above trend EMA",
+          "triggered": false
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001076, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:32.428492+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": -0.0007324956919929626,
+        "macd_signal": -0.000769655957220964,
+        "macd_histogram": 3.71602652280014e-05,
+        "ema_50": 1.0981538214934654
+      },
+      "market_session": "SYDNEY",
+      "weekday": 2,
+      "hour": 0,
+      "market_state": "TRENDING",
+      "volatility": 0.0010761751475006937,
+      "trend_strength": 41.16427315906369,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "6623c04a-19e1-4877-8a44-aa5d7f4668bb",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-03 00:50:00+00:00",
+      "entry_time": "2024-01-03 00:55:00+00:00",
+      "entry_price": 1.0953490173639924,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-03 01:20:00+00:00",
+      "exit_price": 1.09565619868234,
+      "direction": "SELL",
+      "outcome": "LOSS",
+      "confidence": 73.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed below signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 0.0,
+          "reason": "MACD histogram expanding",
+          "triggered": false
+        },
+        {
+          "name": "trend_alignment",
+          "points": 30.0,
+          "reason": "Price below trend EMA",
+          "triggered": true
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001087, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:32.615865+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": -0.0005045204841038764,
+        "macd_signal": -0.0005014089748725191,
+        "macd_histogram": -3.1115092313572547e-06,
+        "ema_50": 1.0975791262497507
+      },
+      "market_session": "SYDNEY",
+      "weekday": 2,
+      "hour": 0,
+      "market_state": "TRENDING",
+      "volatility": 0.0010871633705216474,
+      "trend_strength": 30.36924849668663,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    },
+    {
+      "trade_id": "4c966ad7-5177-4c68-90f9-b9c8bc2e2a0e",
+      "run_id": "57fbff3d-f265-4991-b2d3-66f2ddc004b5",
+      "strategy_name": "MACD_CROSS",
+      "strategy_version": "1.0.0",
+      "filter_configuration": [
+        "ATR_FILTER"
+      ],
+      "pair": "EURUSD",
+      "timeframe": "M5",
+      "signal_timestamp": "2024-01-03 01:20:00+00:00",
+      "entry_time": "2024-01-03 01:25:00+00:00",
+      "entry_price": 1.09565619868234,
+      "expiry_candles": 5,
+      "exit_time": "2024-01-03 01:50:00+00:00",
+      "exit_price": 1.094955796310484,
+      "direction": "BUY",
+      "outcome": "LOSS",
+      "confidence": 43.0,
+      "confidence_breakdown": [
+        {
+          "name": "macd_cross",
+          "points": 40.0,
+          "reason": "MACD line crossed above signal line",
+          "triggered": true
+        },
+        {
+          "name": "histogram_expanding",
+          "points": 0.0,
+          "reason": "MACD histogram expanding",
+          "triggered": false
+        },
+        {
+          "name": "trend_alignment",
+          "points": 0.0,
+          "reason": "Price above trend EMA",
+          "triggered": false
+        }
+      ],
+      "filter_results": [
+        {
+          "filter_name": "ATR_FILTER",
+          "filter_version": "1.0.0",
+          "outcome": "PASS",
+          "reason": "ATR above threshold",
+          "score": 65.0,
+          "confidence_contribution": 3.0,
+          "explanation": [
+            "ATR = 0.001088, threshold = 0.00025"
+          ],
+          "timestamp": "2026-07-22T07:04:32.731041+00:00"
+        }
+      ],
+      "indicators_at_entry": {
+        "macd_line": -0.0005758841754543997,
+        "macd_signal": -0.0005920116808251002,
+        "macd_histogram": 1.6127505370700478e-05,
+        "ema_50": 1.0970719683327157
+      },
+      "market_session": "SYDNEY",
+      "weekday": 2,
+      "hour": 1,
+      "market_state": "TRENDING",
+      "volatility": 0.0010876724123493266,
+      "trend_strength": 33.76996043123105,
+      "params": {
+        "macd_fast_period": 12,
+        "macd_slow_period": 26,
+        "macd_signal_period": 9,
+        "ema_trend_period": 50,
+        "confidence_weights": {
+          "macd_cross": 40,
+          "histogram_expanding": 30,
+          "trend_alignment": 30
+        }
+      }
+    }
+  ],
+  "open_position_count": 0,
+  "closed_trade_count": 25,
+  "win_rate": 0.48,
+  "strategy_health": {
+    "TREND_FOLLOW": {
+      "strategy_name": "TREND_FOLLOW",
+      "lifetime_win_rate": 0.6,
+      "win_rate_30d": 0.6,
+      "win_rate_14d": 0.6,
+      "win_rate_7d": 0.6,
+      "win_rate_today": 0.6,
+      "average_confidence": 81.2,
+      "average_trades_per_day": 5.475285171102661,
+      "average_winning_streak": 1.5,
+      "average_losing_streak": 1.0,
+      "trend": "STABLE",
+      "stability_score": 0.5,
+      "robustness_score": 0.225,
+      "health": "GOOD",
+      "flagged_for_deterioration": false
+    },
+    "MACD_CROSS": {
+      "strategy_name": "MACD_CROSS",
+      "lifetime_win_rate": 0.45,
+      "win_rate_30d": 0.45,
+      "win_rate_14d": 0.45,
+      "win_rate_7d": 0.45,
+      "win_rate_today": 0.3333333333333333,
+      "average_confidence": 76.3,
+      "average_trades_per_day": 20.719424460431654,
+      "average_winning_streak": 1.2857142857142858,
+      "average_losing_streak": 1.5714285714285714,
+      "trend": "STABLE",
+      "stability_score": 0.5,
+      "robustness_score": 0.8429,
+      "health": "WEAKENING",
+      "flagged_for_deterioration": false
+    }
+  },
+  "strategy_rankings": [
+    {
+      "name": "TREND_FOLLOW",
+      "composite_score": 0.6118,
+      "components": {
+        "recent_performance": 0.6,
+        "long_term_performance": 0.6,
+        "consistency": 0.5,
+        "drawdown": 0.9,
+        "trade_frequency": 1.0,
+        "confidence_accuracy": 0.1866666666666667,
+        "robustness": 0.225
+      }
+    },
+    {
+      "name": "MACD_CROSS",
+      "composite_score": 0.6063,
+      "components": {
+        "recent_performance": 0.45,
+        "long_term_performance": 0.45,
+        "consistency": 0.5,
+        "drawdown": 0.8428571428571429,
+        "trade_frequency": 1.0,
+        "confidence_accuracy": 0.3612121212121212,
+        "robustness": 0.8429
+      }
+    }
+  ],
+  "pair_rankings": [
+    {
+      "pair": "EURUSD",
+      "win_rate": 0.48,
+      "profitability": -2.8000000000000007,
+      "trades": 25,
+      "best_strategy": "TREND_FOLLOW",
+      "best_hour": 2,
+      "best_session": "LONDON",
+      "average_volatility": 0.0010671006917546348,
+      "average_confidence": 77.28
+    }
+  ],
+  "session_rankings": [
+    {
+      "session": "LONDON",
+      "win_rate": 0.5454545454545454,
+      "profitability": 0.09999999999999964,
+      "trades": 11,
+      "best_strategy": "TREND_FOLLOW",
+      "best_filter": "ATR_FILTER"
+    },
+    {
+      "session": "SYDNEY",
+      "win_rate": 0.5,
+      "profitability": -0.6000000000000001,
+      "trades": 8,
+      "best_strategy": "MACD_CROSS",
+      "best_filter": "ATR_FILTER"
+    },
+    {
+      "session": "TOKYO",
+      "win_rate": 0.5,
+      "profitability": -0.15000000000000002,
+      "trades": 2,
+      "best_strategy": "MACD_CROSS",
+      "best_filter": "ATR_FILTER"
+    },
+    {
+      "session": "NEW_YORK",
+      "win_rate": 0.25,
+      "profitability": -2.15,
+      "trades": 4,
+      "best_strategy": "MACD_CROSS",
+      "best_filter": "ATR_FILTER"
+    }
+  ],
+  "confidence_distribution": {
+    "count": 25.0,
+    "mean": 77.28,
+    "std": 23.550513087121196,
+    "min": 38.0,
+    "25%": 68.0,
+    "50%": 73.0,
+    "75%": 100.0,
+    "max": 100.0
+  },
+  "current_market_regime": {
+    "EURUSD": "CONSOLIDATION"
+  },
+  "filter_performance": [
+    {
+      "filter_name": "ATR_FILTER",
+      "passed": 48,
+      "rejected": 0,
+      "pass_rate": 1.0
+    }
+  ]
+}

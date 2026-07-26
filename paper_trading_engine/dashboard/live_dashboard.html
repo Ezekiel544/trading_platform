@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Live — Paper Trading Dashboard</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/ibm-plex/6.4.1/css/ibm-plex-mono.min.css');
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/ibm-plex/6.4.1/css/ibm-plex-sans.min.css');
+
+  :root {
+    --ink: #0a0e14; --panel: #11161f; --panel-line: #1e2632;
+    --paper: #c9d1d9; --dim: #6b7688;
+    --amber: #e3a13f; --teal: #35c9a5; --coral: #e2705b;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); min-height: 100vh; }
+  .frame { max-width: 1320px; margin: 0 auto; padding: 28px 24px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--panel-line); padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-family: var(--mono); font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin: 0; }
+  .live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin-right: 8px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .updated { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .stat-card { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 3px; padding: 16px 18px; }
+  .stat-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+  .stat-value { font-family: var(--mono); font-size: 26px; font-weight: 600; color: var(--paper); }
+  .stat-value.positive { color: var(--teal); } .stat-value.negative { color: var(--coral); }
+
+  .panels { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  @media (max-width: 1000px) { .panels { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 3px; padding: 18px 20px; margin-bottom: 20px; }
+  .panel-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin: 0 0 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+  th { text-align: left; color: var(--dim); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--panel-line); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--panel-line); }
+  tr:last-child td { border-bottom: none; }
+
+  .badge { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 2px; font-weight: 600; display: inline-block; }
+  .badge-WIN, .badge-EXCELLENT, .badge-GOOD { background: rgba(53,201,165,0.15); color: var(--teal); }
+  .badge-LOSS, .badge-CRITICAL { background: rgba(226,112,91,0.15); color: var(--coral); }
+  .badge-STABLE, .badge-TIE { background: rgba(227,161,63,0.15); color: var(--amber); }
+  .badge-WEAKENING { background: rgba(226,112,91,0.1); color: #d69a6a; }
+  .badge-BUY { color: var(--teal); } .badge-SELL { color: var(--coral); }
+
+  .regime-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--panel-line); font-family: var(--mono); font-size: 13px; }
+  .regime-row:first-child { border-top: none; }
+
+  .empty { color: var(--dim); font-family: var(--mono); font-size: 12.5px; padding: 20px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <h1><span class="live-dot"></span>Paper Trading — Live</h1>
+    <span class="updated" id="updated">connecting...</span>
+  </header>
+
+  <div class="grid" id="stats"></div>
+
+  <div class="panels">
+    <div>
+      <div class="panel">
+        <p class="panel-title">Active Paper Trades</p>
+        <div id="active-trades"></div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Recently Closed</p>
+        <div id="recent-trades"></div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Strategy Rankings</p>
+        <div id="strategy-rankings"></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <p class="panel-title">Current Market Regime</p>
+        <div id="regimes"></div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Strategy Health</p>
+        <div id="strategy-health"></div>
+      </div>
+      <div class="panel">
+        <p class="panel-title">Filter Performance</p>
+        <div id="filter-performance"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const POLL_INTERVAL_MS = 3000;  // stand-in for a real push (WebSocket/SSE) feed -- see dashboard_data.py docstring
+
+const FALLBACK = {
+  active_trades: [{ strategy_name: "MACD_CROSS", pair: "EURUSD", direction: "BUY", confidence: 78, status: "OPEN" }],
+  recently_closed_trades: [
+    { strategy_name: "MACD_CROSS", pair: "EURUSD", direction: "SELL", outcome: "WIN", confidence: 82 },
+    { strategy_name: "TREND_FOLLOW", pair: "GBPUSD", direction: "BUY", outcome: "LOSS", confidence: 65 },
+  ],
+  open_position_count: 1, closed_trade_count: 42, win_rate: 0.64,
+  strategy_health: { MACD_CROSS: { health: "GOOD", lifetime_win_rate: 0.64, trend: "STABLE" } },
+  strategy_rankings: [{ name: "MACD_CROSS", composite_score: 0.71 }],
+  current_market_regime: { EURUSD: "TRENDING", GBPUSD: "CONSOLIDATION" },
+  filter_performance: [{ filter_name: "ATR_FILTER", passed: 30, rejected: 12, pass_rate: 0.71 }],
+};
+
+function fmtPct(x) { return x == null ? "—" : (x * 100).toFixed(1) + "%"; }
+
+async function loadSnapshot() {
+  try {
+    const res = await fetch('./snapshot.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('no snapshot');
+    return await res.json();
+  } catch (e) {
+    return FALLBACK;
+  }
+}
+
+function renderStats(s) {
+  const cards = [
+    ["Open Positions", s.open_position_count, ""],
+    ["Closed Trades", s.closed_trade_count, ""],
+    ["Win Rate", fmtPct(s.win_rate), s.win_rate >= 0.5 ? "positive" : "negative"],
+    ["Strategies Tracked", Object.keys(s.strategy_health || {}).length, ""],
+  ];
+  document.getElementById('stats').innerHTML = cards.map(([label, value, cls]) => `
+    <div class="stat-card">
+      <p class="stat-label">${label}</p>
+      <div class="stat-value ${cls}">${value}</div>
+    </div>`).join('');
+}
+
+function renderActiveTrades(trades) {
+  const el = document.getElementById('active-trades');
+  if (!trades.length) { el.innerHTML = '<div class="empty">No open positions</div>'; return; }
+  el.innerHTML = `<table><tr><th>Strategy</th><th>Pair</th><th>Direction</th><th>Confidence</th></tr>` +
+    trades.map(t => `<tr><td>${t.strategy_name}</td><td>${t.pair}</td>
+      <td><span class="badge badge-${t.direction}">${t.direction}</span></td>
+      <td>${(t.confidence ?? 0).toFixed(0)}%</td></tr>`).join('') + `</table>`;
+}
+
+function renderRecentTrades(trades) {
+  const el = document.getElementById('recent-trades');
+  if (!trades.length) { el.innerHTML = '<div class="empty">No closed trades yet</div>'; return; }
+  el.innerHTML = `<table><tr><th>Strategy</th><th>Pair</th><th>Dir</th><th>Outcome</th></tr>` +
+    trades.slice().reverse().map(t => `<tr><td>${t.strategy_name}</td><td>${t.pair}</td>
+      <td><span class="badge badge-${t.direction}">${t.direction}</span></td>
+      <td><span class="badge badge-${t.outcome}">${t.outcome}</span></td></tr>`).join('') + `</table>`;
+}
+
+function renderStrategyHealth(health) {
+  const el = document.getElementById('strategy-health');
+  const names = Object.keys(health || {});
+  if (!names.length) { el.innerHTML = '<div class="empty">No strategy data yet</div>'; return; }
+  el.innerHTML = names.map(name => {
+    const h = health[name];
+    return `<div class="regime-row"><span>${name}</span>
+      <span><span class="badge badge-${h.health}">${h.health}</span> &nbsp; ${fmtPct(h.lifetime_win_rate)}</span></div>`;
+  }).join('');
+}
+
+function renderRankings(rankings) {
+  const el = document.getElementById('strategy-rankings');
+  if (!rankings.length) { el.innerHTML = '<div class="empty">No ranking data yet</div>'; return; }
+  el.innerHTML = `<table><tr><th>#</th><th>Strategy</th><th>Score</th></tr>` +
+    rankings.map((r, i) => `<tr><td>${i + 1}</td><td>${r.name}</td><td>${r.composite_score.toFixed(3)}</td></tr>`).join('') + `</table>`;
+}
+
+function renderRegimes(regimes) {
+  const el = document.getElementById('regimes');
+  const pairs = Object.keys(regimes || {});
+  if (!pairs.length) { el.innerHTML = '<div class="empty">No pairs registered</div>'; return; }
+  el.innerHTML = pairs.map(p => `<div class="regime-row"><span>${p}</span><span>${regimes[p] ?? '—'}</span></div>`).join('');
+}
+
+function renderFilters(filters) {
+  const el = document.getElementById('filter-performance');
+  if (!filters.length) { el.innerHTML = '<div class="empty">No filter data yet</div>'; return; }
+  el.innerHTML = `<table><tr><th>Filter</th><th>Passed</th><th>Rejected</th><th>Rate</th></tr>` +
+    filters.map(f => `<tr><td>${f.filter_name}</td><td>${f.passed}</td><td>${f.rejected}</td><td>${fmtPct(f.pass_rate)}</td></tr>`).join('') + `</table>`;
+}
+
+async function refresh() {
+  const s = await loadSnapshot();
+  renderStats(s);
+  renderActiveTrades(s.active_trades || []);
+  renderRecentTrades(s.recently_closed_trades || []);
+  renderStrategyHealth(s.strategy_health || {});
+  renderRankings(s.strategy_rankings || []);
+  renderRegimes(s.current_market_regime || {});
+  renderFilters(s.filter_performance || []);
+  document.getElementById('updated').textContent = 'updated ' + new Date().toLocaleTimeString();
+}
+
+refresh();
+setInterval(refresh, POLL_INTERVAL_MS);
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Replay — Backtest Trade Viewer</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<style>
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/ibm-plex/6.4.1/css/ibm-plex-mono.min.css');
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/ibm-plex/6.4.1/css/ibm-plex-sans.min.css');
+
+  :root {
+    --ink: #0a0e14;
+    --panel: #11161f;
+    --panel-line: #1e2632;
+    --paper: #c9d1d9;
+    --dim: #6b7688;
+    --amber: #e3a13f;
+    --teal: #35c9a5;
+    --coral: #e2705b;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    min-height: 100vh;
+  }
+
+  .frame {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--panel-line);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0;
+  }
+
+  .counter {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+  }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 3px;
+    padding: 18px 20px;
+  }
+
+  .panel + .panel { margin-top: 20px; }
+
+  .panel-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin: 0 0 12px;
+  }
+
+  #chart-wrap { position: relative; }
+  canvas { display: block; width: 100%; height: 320px; }
+
+  .trade-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .direction-badge {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .dir-BUY { background: rgba(53,201,165,0.15); color: var(--teal); border: 1px solid rgba(53,201,165,0.4); }
+  .dir-SELL { background: rgba(226,112,91,0.15); color: var(--coral); border: 1px solid rgba(226,112,91,0.4); }
+
+  .outcome-badge {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+  .out-WIN { background: rgba(53,201,165,0.2); color: var(--teal); }
+  .out-LOSS { background: rgba(226,112,91,0.2); color: var(--coral); }
+  .out-TIE { background: rgba(227,161,63,0.2); color: var(--amber); }
+
+  .strategy-name { font-family: var(--mono); color: var(--paper); font-size: 13px; }
+  .pair-tf { font-family: var(--mono); color: var(--dim); font-size: 13px; }
+
+  .confidence-row { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; }
+  .confidence-bar-track { flex: 1; height: 6px; background: var(--panel-line); border-radius: 3px; overflow: hidden; }
+  .confidence-bar-fill { height: 100%; background: var(--amber); }
+  .confidence-num { font-family: var(--mono); font-size: 13px; color: var(--amber); min-width: 42px; text-align: right; }
+
+  .events { list-style: none; margin: 14px 0 0; padding: 0; }
+  .events li {
+    display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--panel-line); font-size: 13px;
+  }
+  .events li:first-child { border-top: none; }
+  .event-time { font-family: var(--mono); color: var(--dim); min-width: 68px; }
+  .event-label { font-weight: 600; }
+  .event-detail { color: var(--dim); }
+
+  ul.reasons { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+  ul.reasons li { color: var(--paper); }
+
+  .filter-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-top: 1px solid var(--panel-line); font-size: 13px;
+  }
+  .filter-row:first-child { border-top: none; }
+  .filter-name { font-family: var(--mono); }
+  .chip { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 2px; font-weight: 600; }
+  .chip-PASS { background: rgba(53,201,165,0.15); color: var(--teal); }
+  .chip-FAIL { background: rgba(226,112,91,0.15); color: var(--coral); }
+
+  table.indicators { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+  table.indicators td { padding: 5px 0; border-top: 1px solid var(--panel-line); }
+  table.indicators tr:first-child td { border-top: none; }
+  table.indicators td:last-child { text-align: right; color: var(--amber); }
+  table.indicators td:first-child { color: var(--dim); }
+
+  .controls {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--panel-line);
+  }
+  button {
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.05em;
+    background: var(--panel); color: var(--paper); border: 1px solid var(--panel-line);
+    padding: 9px 18px; border-radius: 3px; cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--amber); color: var(--amber); }
+  button:disabled { opacity: 0.35; cursor: not-allowed; }
+  button.primary { background: var(--amber); color: var(--ink); border-color: var(--amber); font-weight: 600; }
+  button.primary:hover { opacity: 0.9; }
+
+  .empty-state {
+    text-align: center; padding: 80px 20px; color: var(--dim); font-family: var(--mono); font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <h1>Replay // Trade Debugger</h1>
+    <div class="counter" id="counter">—</div>
+  </header>
+
+  <div id="app"></div>
+
+  <div class="controls" id="controls" style="display:none">
+    <button id="prevBtn">&larr; Prev</button>
+    <button id="playBtn" class="primary">Play</button>
+    <button id="nextBtn">Next &rarr;</button>
+  </div>
+</div>
+
+<script>
+const FALLBACK_DATA = [{
+  trade_id: "sample", strategy_name: "MACD_CROSS", pair: "EURUSD", timeframe: "M5",
+  direction: "SELL", outcome: "WIN", confidence: 78,
+  reasons: ["MACD line crossed below signal line", "MACD histogram expanding", "Price below trend EMA"],
+  filter_results: [
+    {filter_name: "TREND_FILTER", outcome: "PASS", reason: "Signal aligns with trend", score: 80, confidence_contribution: 5},
+    {filter_name: "ATR_FILTER", outcome: "PASS", reason: "ATR above threshold", score: 65, confidence_contribution: 3}
+  ],
+  indicators_at_entry: {macd_line: -0.00042, macd_signal: -0.00040, ema_50: 1.0957},
+  candles: Array.from({length: 30}, (_, i) => {
+    const t = 1.10 + Math.sin(i/4)*0.001 - i*0.00005;
+    return {timestamp: new Date(2024,0,1,9,i*5).toISOString(), open: t, high: t+0.0006, low: t-0.0006, close: t - 0.0002};
+  }),
+  events: [
+    {time: new Date(2024,0,1,9,70).toISOString(), label: "Signal: SELL", detail: "MACD_CROSS v1.0.0, confidence 78%"},
+    {time: new Date(2024,0,1,9,75).toISOString(), label: "Trade Open", detail: "Entry @ 1.09850"},
+    {time: new Date(2024,0,1,9,100).toISOString(), label: "Trade WIN", detail: "Exit @ 1.09720"}
+  ]
+}];
+
+let frames = [];
+let current = 0;
+let playTimer = null;
+
+async function loadData() {
+  try {
+    const res = await fetch('./replay_data.json');
+    if (!res.ok) throw new Error('no file');
+    frames = await res.json();
+  } catch (e) {
+    frames = FALLBACK_DATA;
+  }
+  render();
+}
+
+function fmtTime(iso) {
+  const d = new Date(iso);
+  return d.toTimeString().slice(0,5);
+}
+
+function drawChart(canvas, candles, tradeDirection) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = rect.height;
+  ctx.clearRect(0, 0, W, H);
+
+  if (!candles.length) return;
+  const highs = candles.map(c => c.high), lows = candles.map(c => c.low);
+  const max = Math.max(...highs), min = Math.min(...lows);
+  const pad = (max - min) * 0.08 || 0.0005;
+  const yMax = max + pad, yMin = min - pad;
+  const y = v => H - ((v - yMin) / (yMax - yMin)) * H;
+
+  const n = candles.length;
+  const slot = W / n;
+  const bodyW = Math.max(slot * 0.55, 1.5);
+
+  candles.forEach((c, i) => {
+    const x = i * slot + slot / 2;
+    const up = c.close >= c.open;
+    ctx.strokeStyle = up ? '#35c9a5' : '#e2705b';
+    ctx.fillStyle = up ? '#35c9a5' : '#e2705b';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y(c.high));
+    ctx.lineTo(x, y(c.low));
+    ctx.stroke();
+    const top = y(Math.max(c.open, c.close));
+    const bot = y(Math.min(c.open, c.close));
+    ctx.fillRect(x - bodyW/2, top, bodyW, Math.max(bot - top, 1));
+  });
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const controls = document.getElementById('controls');
+  const counter = document.getElementById('counter');
+
+  if (!frames.length) {
+    app.innerHTML = '<div class="empty-state">No trades to replay.</div>';
+    controls.style.display = 'none';
+    return;
+  }
+
+  controls.style.display = 'flex';
+  counter.textContent = `Trade ${current + 1} / ${frames.length}`;
+  const f = frames[current];
+
+  const filterRows = f.filter_results.map(r => `
+    <div class="filter-row">
+      <span class="filter-name">${r.filter_name}</span>
+      <span class="chip chip-${r.outcome}">${r.outcome} · ${r.confidence_contribution >= 0 ? '+' : ''}${r.confidence_contribution}</span>
+    </div>`).join('');
+
+  const indicatorRows = Object.entries(f.indicators_at_entry || {}).map(([k, v]) => `
+    <tr><td>${k}</td><td>${typeof v === 'number' ? v.toFixed(5) : v}</td></tr>`).join('');
+
+  const eventRows = f.events.map(e => `
+    <li>
+      <span class="event-time">${fmtTime(e.time)}</span>
+      <div><div class="event-label">${e.label}</div><div class="event-detail">${e.detail}</div></div>
+    </li>`).join('');
+
+  const reasonRows = f.reasons.map(r => `<li>${r}</li>`).join('');
+
+  app.innerHTML = `
+    <div class="layout">
+      <div>
+        <div class="panel">
+          <div class="trade-header">
+            <span class="direction-badge dir-${f.direction}">${f.direction}</span>
+            <span class="outcome-badge out-${f.outcome}">${f.outcome}</span>
+            <span class="strategy-name">${f.strategy_name}</span>
+            <span class="pair-tf">${f.pair} · ${f.timeframe}</span>
+          </div>
+          <div id="chart-wrap"><canvas id="chart"></canvas></div>
+          <div class="confidence-row">
+            <div class="confidence-bar-track"><div class="confidence-bar-fill" style="width:${f.confidence}%"></div></div>
+            <span class="confidence-num">${f.confidence.toFixed(0)}%</span>
+          </div>
+          <p class="panel-title" style="margin-top:16px">Why this signal fired</p>
+          <ul class="reasons">${reasonRows}</ul>
+        </div>
+        <div class="panel">
+          <p class="panel-title">Timeline</p>
+          <ul class="events">${eventRows}</ul>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <p class="panel-title">Filter Pipeline</p>
+          ${filterRows}
+        </div>
+        <div class="panel">
+          <p class="panel-title">Indicators at Entry</p>
+          <table class="indicators">${indicatorRows}</table>
+        </div>
+      </div>
+    </div>
+  `;
+
+  drawChart(document.getElementById('chart'), f.candles, f.direction);
+
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === frames.length - 1;
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (current > 0) { current--; render(); }
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (current < frames.length - 1) { current++; render(); }
+});
+document.getElementById('playBtn').addEventListener('click', (e) => {
+  if (playTimer) {
+    clearInterval(playTimer);
+    playTimer = null;
+    e.target.textContent = 'Play';
+    return;
+  }
+  e.target.textContent = 'Pause';
+  playTimer = setInterval(() => {
+    if (current < frames.length - 1) { current++; render(); }
+    else { clearInterval(playTimer); playTimer = null; document.getElementById('playBtn').textContent = 'Play'; }
+  }, 1400);
+});
+window.addEventListener('resize', () => render());
+
+loadData();
+</script>
+</body>
+</html>
